@@ -1,6 +1,8 @@
 import jwt
 from datetime import datetime, timedelta, timezone
 
+class TokenGenerationError(Exception):
+    pass
 
 class JWTManager:
     def __init__(self, public_key, private_key, algorithm, access_expiration, refresh_expiration):
@@ -18,8 +20,7 @@ class JWTManager:
         try:
             return jwt.encode(payload, self.private_key, algorithm=self.algorithm)
         except (jwt.PyJWTError, TypeError) as error:
-            print(f"Error generando el token: {error}")
-            return None
+            raise TokenGenerationError(f"Error generando el token: {error}")
 
     def decode(self, token):
         try:

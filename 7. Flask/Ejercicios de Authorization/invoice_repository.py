@@ -16,7 +16,7 @@ class InvoiceRepository:
 
     def create_purchase(self, user_id, items: list):
         counter = Counter(i['product_id'] for i in items)
-        duplicate_items = [k for k, cantidad in counter.items() if cantidad > 1]
+        duplicate_items = [product_id for product_id, count in counter.items() if count > 1]
                     
         if duplicate_items:
             raise ProductDuplicateError(f"These product_id are duplicated: {duplicate_items}")
